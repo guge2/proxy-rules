@@ -11,6 +11,12 @@
 
 两个 `.list` 由两端共用，每行只写规则类型和值。只改域名时推送即可，客户端会自动拉取；改代理组或规则顺序时才需要重新导入脚本或配置。
 
+## 出口策略
+
+- Google、Gemini、AI Studio、Antigravity 及 YouTube 走 `🇺🇸 美国`。
+- 其他 AI 走 `🤖 AI`，默认 `🏠 自建`。已有客户端若缓存了美国选项，需要将 `🤖 AI` 手动切回 `🏠 自建`。
+- 小火箭使用“配置”模式；“代理”模式不会按上述服务规则分流。
+
 ## 首次导入
 
 **Clash Verge Rev**：「订阅」页右键「全局扩展脚本」→ 编辑文件，用 [`clash-verge-global-extend-script.js`](https://raw.githubusercontent.com/guge2/proxy-rules/main/clash-verge-global-extend-script.js) 的内容替换全部内容并保存。
