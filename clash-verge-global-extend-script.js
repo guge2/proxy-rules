@@ -2,7 +2,7 @@
 // Clash Verge Rev 全局扩展脚本（自建节点优先版）
 //
 // - 名称以“🏠”开头的节点视为自建节点（在订阅的“编辑节点”中添加，不写入本脚本）。
-// - Google / Gemini / Antigravity 固定走“🇺🇸 美国”；其他 AI：有自建节点时默认走“🏠 自建”，没有时默认“🇺🇸 美国”；其余国外流量跟随“🚀 节点选择”。
+// - Google AI 与其他 AI 共用“🤖 AI”：有自建节点时默认走“🏠 自建”，没有时默认“🇺🇸 美国”；其余国外流量跟随“🚀 节点选择”。
 // - 机场节点按地区分组，仅作手动备用；不使用自动测速或故障转移，避免出口 IP 自动变化。
 // - 局域网、国内、支付宝/阿里风控类流量直连。
 // - 补充的 AI / 直连域名放在本仓库的 ai.list、direct.list，作为远程规则集自动更新；
@@ -65,7 +65,7 @@ function main(config) {
     ["Alibaba", "Alibaba_No_Resolve.yaml", "DIRECT"],
     ["OpenAI", "OpenAI_No_Resolve.yaml", AI],
     ["Claude", "Claude_No_Resolve.yaml", AI],
-    ["Gemini", "Gemini_No_Resolve.yaml", GOOGLE],
+    ["Gemini", "Gemini_No_Resolve.yaml", AI],
     ["Google", "Google_No_Resolve.yaml", GOOGLE],
     ["GitHub", "GitHub_No_Resolve.yaml", PROXY],
     ["Microsoft", "Microsoft_No_Resolve.yaml", PROXY],
@@ -125,13 +125,18 @@ function main(config) {
     "IP-CIDR6,fe80::/10,DIRECT,no-resolve",
   ];
 
+  const googleDomains = ["goog", "google", "google.com", "googleapis.com", "gstatic.com", "googleusercontent.com", "youtube.com", "youtu.be", "youtube-nocookie.com", "googlevideo.com", "ytimg.com"];
+
   config.rules = [
     ...privateDirectRules,
     // 对进入 Clash 的流量保留局域网 IPv6，拒绝公网 IPv6；TUN 关闭时不约束直连流量。
     "IP-CIDR6,::/0,REJECT,no-resolve",
-    // Google 新域名与 AI 接口优先固定美国出口，避免落入其他 AI 或流媒体分组。
-    ...["goog", "google", "google.com", "googleapis.com", "gstatic.com", "googleusercontent.com", "youtube.com", "youtu.be", "youtube-nocookie.com", "googlevideo.com", "ytimg.com"].map((domain) => `DOMAIN-SUFFIX,${domain},${GOOGLE}`),
-    ...[...customRuleSets, ...ruleSets].map(([name, , target]) => `RULE-SET,${name},${target}`),
+    ...[...customRuleSets, ...ruleSets].flatMap(([name, , target]) => {
+      const rule = `RULE-SET,${name},${target}`;
+      if (name !== "Google") return [rule];
+      // AI 先匹配；普通 Google 服务和 YouTube 保留原出口。
+      return [...googleDomains.map((domain) => `DOMAIN-SUFFIX,${domain},${target}`), rule];
+    }),
     "GEOSITE,cn,DIRECT",
     "GEOIP,CN,DIRECT,no-resolve",
     `MATCH,${PROXY}`,

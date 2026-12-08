@@ -13,8 +13,8 @@
 
 ## 出口策略
 
-- Google、Gemini、AI Studio、Antigravity 及 YouTube 走 `🇺🇸 美国`。
-- 其他 AI 走 `🤖 AI`，默认 `🏠 自建`。已有客户端若缓存了美国选项，需要将 `🤖 AI` 手动切回 `🏠 自建`。
+- 普通 Google 服务和 YouTube 走 `🇺🇸 美国`。
+- Gemini、AI Studio、Antigravity（agy）、共用的 Google 账号登录端点及其他 AI 走 `🤖 AI`，默认 `🏠 自建`。已有客户端若缓存了美国选项，需要将 `🤖 AI` 手动切回 `🏠 自建`。
 - 小火箭使用“配置”模式；“代理”模式不会按上述服务规则分流。
 
 ## 首次导入

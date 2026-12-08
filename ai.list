@@ -31,6 +31,23 @@ DOMAIN-SUFFIX,mask.apple-dns.net
 # 仅当上述规则生效后设置里仍提示“所在地区不可用”时再启用。
 # DOMAIN,gateway.icloud.com
 
+# ---------- Google AI、Antigravity（agy）及其登录与资源 ----------
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN,antigravity-unleash.goog
+DOMAIN,cloudcode-pa.googleapis.com
+DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN,aicode.googleapis.com
+DOMAIN,businessaicode.googleapis.com
+DOMAIN,aiplatform.googleapis.com
+DOMAIN,aistudio.google.com
+DOMAIN-SUFFIX,gemini.gstatic.com
+DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN,geminiweb-pa.googleapis.com
+DOMAIN,alkalimakersuite-pa.googleapis.com
+DOMAIN,accounts.google.com
+DOMAIN,oauth2.googleapis.com
+
 # ---------- AI 服务 ----------
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,chatgpt.com
